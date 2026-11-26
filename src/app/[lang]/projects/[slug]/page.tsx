@@ -20,14 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
   if (!project) return { title: getDictionary(locale).notFound.projectTitle };
 
   const path = `/projects/${project.slug}`;
+  const description = project.shortDescription || undefined;
   return {
     title: project.title,
-    description: project.shortDescription,
+    description,
     alternates: { canonical: localePath(locale, path), languages: languageAlternates(path) },
     openGraph: {
       type: "article",
       title: project.title,
-      description: project.shortDescription,
+      description,
       url: localePath(locale, path),
     },
   };

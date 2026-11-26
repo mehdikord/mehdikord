@@ -169,8 +169,12 @@ function ProjectInfo({ item, labels }: ProjectInfoProps) {
       <m.p variants={infoLine} className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-fg-subtle">
         <span className="text-accent">{item.indexLabel}</span>
         <span>{item.category}</span>
-        <span aria-hidden>·</span>
-        <span>{item.period}</span>
+        {item.period ? (
+          <>
+            <span aria-hidden>·</span>
+            <span>{item.period}</span>
+          </>
+        ) : null}
       </m.p>
       <m.h3
         variants={infoLine}
@@ -178,9 +182,11 @@ function ProjectInfo({ item, labels }: ProjectInfoProps) {
       >
         {item.title}
       </m.h3>
-      <m.p variants={infoLine} className="mt-5 max-w-md text-pretty text-fg-muted">
-        {item.description}
-      </m.p>
+      {item.description ? (
+        <m.p variants={infoLine} className="mt-5 max-w-md text-pretty text-fg-muted">
+          {item.description}
+        </m.p>
+      ) : null}
       <m.dl variants={infoLine} className="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-line pt-6 text-sm">
         <dt className="label-mono pt-0.5 text-fg-subtle">{labels.role}</dt>
         <dd>{item.role}</dd>

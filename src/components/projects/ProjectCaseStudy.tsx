@@ -126,7 +126,7 @@ export async function ProjectCaseStudy({ project, index }: { project: Project; i
     { label: copy.role, value: project.role },
     { label: copy.category, value: project.categoryLabel },
     { label: copy.period, value: period },
-  ];
+  ].filter((item) => item.value);
 
   return (
     <article>
@@ -163,9 +163,11 @@ export async function ProjectCaseStudy({ project, index }: { project: Project; i
               className="text-[clamp(2.75rem,1.3rem+5.4vw,6rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-balance lg:col-span-7"
             />
             <div className="lg:col-span-4 lg:col-start-9 lg:pb-2">
-              <Reveal delay={0.15}>
-                <p className="max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-fg-muted">{project.shortDescription}</p>
-              </Reveal>
+              {project.shortDescription ? (
+                <Reveal delay={0.15}>
+                  <p className="max-w-xl text-[1.0625rem] leading-relaxed text-pretty text-fg-muted">{project.shortDescription}</p>
+                </Reveal>
+              ) : null}
               {liveUrl ? (
                 <Reveal delay={0.25} className="mt-7">
                   <ButtonLink href={liveUrl} external icon="up-right" ariaLabel={`${copy.live}: ${project.title} (${dictionary.contact.opensInNewTab})`}>
@@ -230,25 +232,27 @@ export async function ProjectCaseStudy({ project, index }: { project: Project; i
         </aside>
 
         <div className="space-y-20 lg:col-span-7 lg:col-start-6">
-          <Block title={copy.overview}>
-            {leadParagraph ? (
-              <Reveal>
-                <p className="text-lead text-pretty">{leadParagraph}</p>
-              </Reveal>
-            ) : null}
-            {paragraphs.map((paragraph) => (
-              <Reveal key={paragraph}>
-                <p className="mt-6 text-pretty text-fg-muted">{paragraph}</p>
-              </Reveal>
-            ))}
-            {study ? null : (
-              <Reveal>
-                <p className="mt-10 rounded-md border border-dashed border-line-strong p-5 text-sm text-pretty text-fg-subtle">
-                  {copy.overviewOnly}
-                </p>
-              </Reveal>
-            )}
-          </Block>
+          {leadParagraph || !study ? (
+            <Block title={copy.overview}>
+              {leadParagraph ? (
+                <Reveal>
+                  <p className="text-lead text-pretty">{leadParagraph}</p>
+                </Reveal>
+              ) : null}
+              {paragraphs.map((paragraph) => (
+                <Reveal key={paragraph}>
+                  <p className="mt-6 text-pretty text-fg-muted">{paragraph}</p>
+                </Reveal>
+              ))}
+              {study ? null : (
+                <Reveal>
+                  <p className="mt-10 rounded-md border border-dashed border-line-strong p-5 text-sm text-pretty text-fg-subtle">
+                    {copy.overviewOnly}
+                  </p>
+                </Reveal>
+              )}
+            </Block>
+          ) : null}
 
           {study ? (
             <Block title={copy.context}>

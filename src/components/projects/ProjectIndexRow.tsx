@@ -27,8 +27,12 @@ export async function ProjectIndexRow({ project, index }: { project: Project; in
         </div>
         <p className="label-mono flex flex-wrap gap-x-3 gap-y-1 text-fg-subtle">
           <span>{project.categoryLabel}</span>
-          <span aria-hidden>·</span>
-          <span>{localizeDigits(locale, project.period)}</span>
+          {project.period ? (
+            <>
+              <span aria-hidden>·</span>
+              <span>{localizeDigits(locale, project.period)}</span>
+            </>
+          ) : null}
           {hasCaseStudy ? (
             <>
               <span aria-hidden>·</span>
@@ -45,7 +49,7 @@ export async function ProjectIndexRow({ project, index }: { project: Project; in
             {project.title}
           </Link>
         </h2>
-        <p className="mt-3 max-w-2xl text-pretty text-fg-muted">{project.shortDescription}</p>
+        {project.shortDescription ? <p className="mt-3 max-w-2xl text-pretty text-fg-muted">{project.shortDescription}</p> : null}
         <p className="mt-5 text-sm text-fg">{project.role}</p>
         <p dir="ltr" className="mt-1.5 font-mono text-[0.8125rem] leading-relaxed text-fg-subtle rtl:text-right">{project.technologies.join(" · ")}</p>
         {liveUrl ? (
